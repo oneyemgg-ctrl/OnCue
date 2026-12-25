@@ -1,0 +1,95 @@
+<!doctype html><html lang="en" class="oncue-native"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=contain">
+<meta name="theme-color" content="#101115"><meta name="apple-mobile-web-app-capable" content="yes"><title>OnCue • OBS Remote</title><link rel="icon" href="/symbol.png"><link rel="stylesheet" href="/style.css?v=4.3.0"></head>
+<body><main class="shell"><header class="spread compact-header"><div class="brand"><img src="/symbol.png?v=4.3.0" alt="">OnCue</div><div class="row header-status" aria-label="Connection and stream status"><span id="status" class="pill warn" role="status" aria-live="polite">Connecting</span></div></header>
+<section class="pairing" id="pairing" hidden><div class="stack"><h1>Pair with your PC</h1><p class="dim">Scan a fresh QR in OnCue, or enter the six-digit code displayed below the PC QR (Local connection only).</p></div>
+<form id="pinForm" class="card"><label>One-time code<input class="pin" id="pin" type="text" autocomplete="one-time-code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required></label><button type="submit" class="hot primary">Pair device</button><p id="pairErr" role="alert" class="fine error"></p><a class="btn ghost" href="oncue://connections">Back to connections / scan QR</a></form><p class="fine">Use a trusted home network or the Internet QR. Keep OnCue running on your PC.</p></section>
+<section id="reconnectPanel" class="card stack" hidden><h2>Reconnecting to your PC</h2><p class="fine">Keep OnCue running. We will retry without asking for a code unless your pairing has actually expired.</p><button id="retryConnection" class="hot">Try again</button><a class="btn ghost" href="oncue://connections">Back to connections</a></section><div id="remote" hidden><div id="offline" class="notice offline" hidden></div>
+
+<section id="live">
+<div class="monitor" id="monitor"><img id="frame" hidden alt="Program snapshot"><div class="mask" id="mask"><button id="showFrame">Show preview</button><small id="frameInfo">Preview is off · refreshes about every 5 seconds</small></div>
+<div class="glass"><div class="spread"><span class="pill" id="stateLive">Standby</span><div class="row"><span id="recDot" class="pill error" hidden>REC</span><button id="hideFrame" aria-label="Hide preview" hidden></button></div></div>
+<div class="spread"><h2 class="cut" id="sceneName">Waiting for OBS</h2><span class="time" id="time">00:00:00</span></div></div></div>
+<div class="stats" id="stats"></div>
+<div class="row equal"><button class="hot primary" id="stream"></button><button class="primary" id="record"></button><button id="topMic" class="square micbtn" hidden></button></div>
+<div class="row equal quick-actions"><button class="ghost" id="manageBroadcast">Manage broadcast</button><button class="ghost" id="quickStudio" hidden>Studio mode</button><button class="ghost" id="quickMixer" hidden>Mixer</button></div>
+<div id="recordAux" hidden class="row equal"></div>
+<div id="destination" class="fine break" hidden></div>
+<div class="spread sectionhead"><h2>Scenes</h2><button class="small ghost" id="studio">Studio mode</button></div>
+<div id="studioRow" class="row" hidden><select id="trans" class="grow" aria-label="Transition"></select><button id="take" class="hot">Take live</button></div>
+<div id="sceneGrid" class="grid"></div><div id="quick" class="stack"></div>
+</section>
+<section id="audio" hidden><div class="spread titleRow"><h1>Mixer</h1><span class="meta" id="audioCount"></span></div><p class="fine">Tap a mic or speaker to mute. Drag a slider to change its volume in OBS.</p><div id="mix" class="stack"></div></section>
+<section id="sources" hidden><div class="titleRow stack tight"><h1>Scenes &amp; sources</h1><div id="sourceTitle" class="fine break"></div></div><div id="items" class="stack"></div></section>
+<section id="youtube" hidden>
+<div class="spread titleRow"><h1>Manage broadcast</h1></div>
+<div class="card stack broadcast-entry"><h2>OBS broadcast setup</h2><p class="fine" id="nativeBroadcastNote">Edit the broadcast on your PC using the YouTube account already connected in OBS.</p><button class="hot" id="nativeBroadcast">Open OBS broadcast setup</button><button class="ghost" id="currentDestination" hidden>Start current OBS destination</button></div>
+<section id="nativeForm" class="card stack native-form" hidden>
+<div class="spread"><h2>OBS broadcast setup</h2><span id="nativeSync" class="pill warn" role="status">Connecting</span></div>
+<div class="row equal native-tabs"><button id="nativeNew" class="toggle" type="button">Create new</button><button id="nativeExisting" class="ghost" type="button">Select existing</button></div>
+<p id="nativeFeedback" class="fine" aria-live="polite">Changes are verified in the native OBS dialog.</p>
+<div id="nativeFields" class="stack">
+<label class="check"><input data-native="remember" type="checkbox">Remember these settings</label>
+<label>Title<input data-native="title" maxlength="100" placeholder="Stream title"></label>
+<label>Description<textarea data-native="description" rows="4" maxlength="5000" placeholder="Tell viewers about the stream"></textarea></label>
+<label>Visibility<select data-native="privacy"><option>Public</option><option>Unlisted</option><option>Private</option></select></label>
+<label>Category<select data-native="category"><option>Gaming</option><option>People &amp; Blogs</option><option>Film &amp; Animation</option><option>Autos &amp; Vehicles</option><option>Music</option><option>Pets &amp; Animals</option><option>Sports</option><option>Travel &amp; Events</option><option>Comedy</option><option>Entertainment</option><option>News &amp; Politics</option><option>Howto &amp; Style</option><option>Education</option><option>Science &amp; Technology</option><option>Nonprofits &amp; Activism</option></select></label>
+<fieldset class="native-audience"><legend>Made for kids?</legend><label class="check"><input data-native="kidsNo" type="radio" name="nativeAudience">No, not made for kids</label><label class="check"><input data-native="kidsYes" type="radio" name="nativeAudience">Yes, made for kids</label></fieldset>
+<label>Thumbnail <span id="nativeThumbnail" class="fine break">Select in OBS on PC</span></label>
+<details class="native-details" open><summary>Additional settings</summary><div class="stack">
+<label>Latency<select data-native="latency"><option>Normal</option><option>Low</option><option>Ultra Low</option></select></label>
+<label class="check"><input data-native="dvr" type="checkbox">Enable DVR</label>
+<label class="check"><input data-native="video360" type="checkbox">360-degree video</label>
+<label class="check"><input data-native="schedule" type="checkbox">Schedule for later</label>
+<p class="fine">If scheduling, set date and time in the OBS dialog. Thumbnail selection is currently done on PC.</p>
+</div></details></div>
+<div id="nativeExistingNote" class="fine" hidden>Choose the existing broadcast in OBS on your PC. No new event is created by switching tabs.</div>
+<button id="nativeRefresh" class="ghost" type="button">Refresh from OBS</button>
+<div class="native-commit"><button id="nativeCancel" class="ghost" type="button">Cancel</button><button id="nativeCreate" type="button">Create broadcast</button><button id="nativeStart" class="hot" type="button">Create broadcast &amp; start stream</button></div>
+</section>
+
+
+<details class="card stack"><summary>Stream banner / overlay</summary><div class="stack"><p class="fine">Upload an image to an existing OBS Image source. Create and position your banner source in OBS first.</p><select id="bannerSource" aria-label="OBS banner image source"></select><label>Banner image<input id="bannerImage" type="file" accept="image/jpeg,image/png"></label><button id="uploadBanner">Apply stream banner</button><small id="bannerNote"></small></div></details>
+</section>
+<section id="tools" hidden><div class="titleRow"><h1>Controls</h1></div><div class="stack" id="extra"></div>
+<div class="card stack"><h2>Connections</h2><p id="connectionStatus" class="pill">Connecting…</p><a class="btn hot" id="connectionManager" href="oncue://connections">Manage connections</a><p class="fine" id="network"></p><button class="danger" id="logout">Unpair this phone</button></div></section>
+<nav class="tabs" aria-label="Remote controls" id="tabs"></nav></div>
+<dialog id="modal"><form class="stack" id="ask"><h2 id="askTitle" class="break"></h2><p id="askText" class="dim break"></p><textarea id="edit" hidden rows="4" maxlength="3500"></textarea><div class="row equal"><button type="button" class="ghost" id="no">Cancel</button><button id="yes" type="submit" class="hot">Confirm</button></div></form></dialog>
+<div id="toast" hidden role="status"></div>
+</main><script src="/demo.js"></script><script src="/app.js?v=4.3.0"></script><script>
+(async function() {
+ window.addEventListener('error',e=>parent.postMessage({oncueError:true,msg:e.message,width:document.documentElement.clientWidth},location.origin));window.addEventListener('unhandledrejection',e=>parent.postMessage({oncueError:true,msg:String(e.reason),width:document.documentElement.clientWidth},location.origin));
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ document.addEventListener('DOMContentLoaded',async()=>{
+  await wait(450);
+  if(document.getElementById('welcome')||document.getElementById('spotTour')||document.getElementById('help')||document.getElementById('legacyYoutube'))throw Error('Removed UI reappeared');
+  const findings=[];
+  for(const name of ['live','audio','sources','youtube','tools']){
+   const tab=document.querySelector('#tabs [data-key="'+name+'"]');
+   tab.click();await wait(420);if(name==='sources'){
+    const el=document.getElementById('items'), until=async fn=>{for(let i=0;i<30;i++){if(fn())return;await wait(60)}throw Error('Scene folder state was not updated')};
+    if(el.querySelectorAll('.scene-toggle').length!==6||el.querySelector('.source-card')||el.querySelector('[aria-expanded=true]'))throw Error('Scenes did not start collapsed');
+    el.querySelector('[aria-label="Expand Just chatting"]').click();await until(()=>el.querySelector('[aria-label="Mute Wireless mic"]'));
+    el.querySelector('[aria-label="Mute Wireless mic"]').click();await until(()=>el.querySelector('[aria-label="Unmute Wireless mic"]'));
+    el.querySelector('[aria-label="Hide Just chatting camera"]').click();await until(()=>el.querySelector('[aria-label="Show Just chatting camera"]'));
+    let group=el.querySelector('.source-group');if(!group||group.open)throw Error('Group should start collapsed');group.querySelector('summary').click();await until(()=>el.querySelector('.source-group').open);
+    if(!el.querySelector('.source-group').textContent.includes('Chat overlay'))throw Error('Grouped source absent');
+    el.querySelector('[aria-label="Expand Street cam"]').click();await until(()=>el.querySelector('[aria-label="Hide Street cam camera"]'));
+    if(el.querySelector('[aria-expanded=true]').getAttribute('aria-label')!=='Collapse Street cam'||el.querySelectorAll('[aria-expanded=true]').length!==1)throw Error('Wrong active folder');
+    el.querySelector('[aria-label="Collapse Street cam"]').click();if(el.querySelector('.source-card'))throw Error('Collapse failed');
+    el.querySelector('[aria-label="Expand Just chatting"]').click();await until(()=>el.querySelector('[aria-label="Unmute Wireless mic"]')&&el.querySelector('[aria-label="Show Just chatting camera"]'));
+    if(!el.querySelector('.source-group').open)el.querySelector('.source-group summary').click();
+   }if(name==='youtube'){document.getElementById('nativeBroadcast').click();await wait(350);}
+   if(name==='youtube'){const title=document.querySelector('[data-native=title]');title.value='Phone test';title.dispatchEvent(new Event('input'));await wait(850);if(window.__nativeDraft.title!=='Phone test')throw Error('Native form write failed');window.__nativeDraft.description='Updated on PC';document.getElementById('nativeRefresh').click();await wait(150);if(document.querySelector('[data-native=description]').value!=='Updated on PC')throw Error('Native form readback failed');}
+   const width=document.documentElement.clientWidth,root=document.querySelector('.shell'),nav=document.querySelector('.tabs'),panel=document.getElementById(name);
+   const bad=[...panel.querySelectorAll('button,input,select,textarea,.card,.scene,.monitor,.spread')].filter(e=>{
+    if(!e.getClientRects().length)return false;const b=e.getBoundingClientRect();return b.left<-1||b.right>width+1;
+   }).map(e=>e.id||e.className||e.tagName);
+   const total=Math.max(root.scrollWidth,nav.scrollWidth,panel.scrollWidth),rect=nav.getBoundingClientRect(),r=root.getBoundingClientRect(),preview=document.getElementById("monitor").getBoundingClientRect(),previewOK=name!=="live"||preview.height>=preview.width*9/16-2;
+   findings.push({name,width,overflow:total-width,bad,navLeft:Math.round(rect.left),navRight:Math.round(rect.right),rootLeft:Math.round(r.left),previewOK,pass:previewOK&&total<=width+1&&bad.length===0&&Math.abs(rect.left)<=1&&Math.abs(rect.right-width)<=1&&Math.abs(r.left)<=1});
+  }
+  parent.postMessage({oncueLayout:true,findings},location.origin);
+  document.querySelector('#tabs [data-key="live"]').click();
+ });
+})();
+</script>
+</body></html>
