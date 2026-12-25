@@ -1,0 +1,2 @@
+-keep public class in.oneyem.oncue.Main { public <init>(); }
+-keepattributes *Annotation*
