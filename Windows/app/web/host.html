@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OnCue • PC setup</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css"><script defer src="/qr.js"></script><script defer src="/host.js"></script></head>
+<body><main class="desk stack">
+<header class="spread"><div class="brand"><img src="/icon.svg" alt="">OnCue <span class="meta">PC Setup · 4.3</span></div></header>
+<div><div class="meta good">ONE YEM &nbsp; / &nbsp; OBS Studio</div><h1>Your phone is the remote.</h1><p class="dim">Keep OBS and the OnCue window running. Pair only devices you trust.</p></div>
+<div id="err" class="notice" hidden></div>
+<div class="deskgrid"><div class="stack">
+<section class="card">
+<div class="spread"><div class="row"><span class="number">1</span><h2>Connect OBS</h2></div><span id="connection" class="pill">Checking…</span></div>
+<p class="fine">In OBS, open <b>Tools → WebSocket Server Settings</b>. Enable the server and authentication, then choose <b>Show Connect Info</b>.</p>
+<form id="obsForm"><div class="row"><label style="width:112px">Port<input type="text" inputmode="numeric" pattern="[0-9]{1,5}" maxlength="5" id="port" value="4455" required></label><label class="grow">WebSocket password<input type="password" id="pass" autocomplete="off" placeholder="Paste from OBS" required></label></div>
+<label class="check" id="saveLabel"><input type="checkbox" id="remember" checked>Remember using Windows account protection</label>
+<button class="hot block" type="submit">Connect OBS</button></form>
+<div class="spread"><small id="obsInfo"></small><button class="ghost small" id="clear" hidden>Disconnect &amp; forget</button></div></section>
+
+</div>
+<section class="card"><div class="spread"><div class="row"><span class="number">2</span><h2>Pair your phone</h2></div><span class="pill good" id="devices"></span></div>
+<p class="fine">Use your trusted Wi-Fi or the Internet QR. Keep these codes off your stream.</p>
+<select id="ip" aria-label="Network address"></select><div class="center" id="qrArea"><div class="qrFrame"><canvas id="qr"></canvas></div></div>
+<div class="center stack tight"><div class="meta">Scan or open this address</div><strong class="mono break" id="link"></strong><p id="code" class="bigcode"></p><p id="expiry" class="fine"></p></div>
+<div class="row equal"><button id="newCode">New code</button><button id="revoke" class="ghost">Forget all phones</button></div>
+<a href="/" target="_blank" class="fine center">Test the phone view on this PC ↗</a>
+</section></div>
+<p class="fine">Do not forward ports 8787 or 4455. Local Wi-Fi uses HTTP. For mobile data, enable Anywhere in the desktop app. Scan with OnCue Android.</p>
+</main></body></html>
