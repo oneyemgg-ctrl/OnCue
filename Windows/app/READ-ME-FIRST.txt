@@ -1,0 +1,3 @@
+OnCue 4.3 - free OBS remote
+Open OnCue, connect OBS and scan the Local QR or use the local pairing PIN. Enable Anywhere for a temporary HTTPS relay and scan its QR. Closing OnCue keeps the service in the system tray. Android Sources: expand an OBS scene to show, hide, mute, lock and reorder supported sources. Android Broadcasts: open the native OBS broadcast setup using the account already connected in OBS.
+Windows 10/11; Python 3.10+, .NET Framework 4.5+, OBS 28+, cloudflared for Anywhere.
