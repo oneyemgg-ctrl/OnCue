@@ -1,0 +1,5 @@
+OnCue 4.3.0 Windows
+Requires Python 3.10+ and Windows .NET Framework C# compiler.
+Run: python build-windows.py path/to/OnCue-Setup.exe
+Verify using the resulting installer --verify followed by a writable report filename (isolated mock OBS).
+Sign final binaries with trusted Authenticode before general distribution when available.
