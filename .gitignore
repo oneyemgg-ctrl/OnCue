@@ -1,0 +1,25 @@
+# Secrets, generated binaries and local data
+.env
+.env.*
+*.jks
+*.keystore
+*.pk8
+*.pfx
+*.p12
+*.pem
+*signing-key*.json
+client_secret*.json
+credentials*.json
+__pycache__/
+*.pyc
+*.apk
+*.idsig
+*.exe
+*.zip
+*.log
+payload.zip
+local.properties
+.gradle/
+build/
+dist/
+release-assets/
