@@ -8,6 +8,17 @@ Run the Windows companion on your streaming PC and control OBS from Android — 
 
 ![OnCue Windows dashboard (sample data)](docs/assets/desktop.png)
 
+## See OnCue in action
+
+Watch the official launch teaser and feature walkthrough. Both videos use OnCue's demo interface and sample data.
+
+| Launch teaser (15 seconds) | Feature walkthrough (24 seconds) |
+| --- | --- |
+| [<img src="docs/assets/launch-poster.jpg" width="230" alt="OnCue launch teaser">](docs/assets/OnCue-Launch.mp4) | [<img src="docs/assets/feature-poster.jpg" width="230" alt="OnCue feature walkthrough">](docs/assets/OnCue-Feature-Demo.mp4) |
+| [Watch / download MP4](docs/assets/OnCue-Launch.mp4) | [Watch / download MP4](docs/assets/OnCue-Feature-Demo.mp4) |
+
+[Watch both videos on the official OnCue website](https://oneyemgg-ctrl.github.io/OnCue/#demo).
+
 ## Download
 
 Get matching **OnCue-Setup.exe** (Windows 10/11) and **OnCue.apk** (Android 8+) from the Releases section of this repository. Check SHA256SUMS.txt. All features are free; donations are optional.
@@ -56,3 +67,4 @@ Report bugs and request features using GitHub Issues. Donations will be availabl
 ## License
 
 Original OnCue code is MIT licensed. Dependencies retain their own licenses (THIRD-PARTY-NOTICES.md). Independent project, not affiliated with OBS Studio, YouTube, Microsoft, GitHub or Google.
+
