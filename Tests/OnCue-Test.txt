@@ -1,0 +1,13 @@
+OnCue 4.3.0 | verification | 25 December 2026
+
+PASS: Windows installer final isolated --verify exit 0: 22 Python regression tests, native bridge selector, mock OBS, package extraction, occupied-port recovery, QR/PIN, simulated Internet pairing, shortcut, splash.
+PASS: Windows real UI preview shows only Connections navigation, retained privacy and network switches, masked password and PIN; old auxiliary pages and tutorial code removed.
+PASS: Android official SDK compilation; version 4.3.0 (versionCode 19), min API 26, target 34, existing signing identity; APK signature and zip alignment checked during compilation. Old welcome/tutorial and direct optional YouTube editor removed, native broadcast preserved.
+PASS: Browser simulation 25/25 mobile layout checks at 320, 360, 393, 412, 480px across Live, Mixer, Sources, Broadcasts and Controls. Source group/scene interactions, native broadcast test read/write, no removed UI reappeared. Phone pairing, reconnect, duplicate-submit and revocation JS tests passed. 
+PASS: final installer embedded payload verified; APK mobile assets byte-match source; test package CRCs valid. GitHub release URL generation, Pages auto-detection, no unconfigured/invalid repo link, opt-in UPI link tested. Website desktop visual inspected.
+PASS: public source allowlist and common credential pattern scan. No private signing keys included. This is not a full independent security audit.
+
+Limits: physical Android install/camera and real live OBS account, real mobile-data relay, performance across real devices, antivirus/Play Protect evaluations and external signing were not tested. Windows EXE is unsigned; Android is locally signed, not Play Store distributed. GitHub hosting does not bypass protection warnings. Local trusted network uses HTTP; Anywhere relies on temporary relay. Native broadcast scheduling/thumbnail/existing selection depend on OBS's accessible native dialog; some choices are made on PC. Legacy protocol support remains in the companion but the separate integration is no longer exposed in the apps' UI.
+GitHub repository and website are prepared locally, not published; sign-in is required. UPI is disabled pending the owner's verified public donation details.
+EXE SHA256: 6304024aa6df4bad1ef24f96d371a4f45c917bd7978c55c6c5840d574dacc1bc
+APK SHA256: 6a7aa9fa1fafc45ce7dd72deb5e1f56bbc52a35b6fd4ef1b338d668a9ef00437

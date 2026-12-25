@@ -1,0 +1,60 @@
+Checking the installation package...
+Checking Python...
+Python found: C:\Program Files\Python314\python.exe
+Checking the packaged application with simulated OBS and YouTube...
+test_1_auth (__main__.Tests.test_1_auth) ... ok
+test_2_login (__main__.Tests.test_2_login) ... C:\Program Files\Python314\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 403: 'Forbidden'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+C:\Program Files\Python314\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 401: 'Unauthorized'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+C:\Program Files\Python314\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 400: 'Bad Request'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_35_groups_reorder_discovery (__main__.Tests.test_35_groups_reorder_discovery) ... ok
+test_36_scene_folders (__main__.Tests.test_36_scene_folders) ... ok
+test_3_actions (__main__.Tests.test_3_actions) ... ok
+test_4_yt (__main__.Tests.test_4_yt) ... ok
+test_5_limit (__main__.Tests.test_5_limit) ... ok
+test_5_mobile_ui (__main__.Tests.test_5_mobile_ui) ... ok
+test_6_google_callback (__main__.Tests.test_6_google_callback) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 9 tests in 0.791s
+System.Management.Automation.RemoteException
+OK
+test_fast_qr_without_obs (__main__.NetworkTests.test_fast_qr_without_obs) ... ok
+test_mode_no_rebind (__main__.NetworkTests.test_mode_no_rebind) ... ok
+test_occupied_port (__main__.NetworkTests.test_occupied_port) ... ok
+test_static_compression_cache (__main__.NetworkTests.test_static_compression_cache) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 4 tests in 2.064s
+System.Management.Automation.RemoteException
+OK
+test_already_open (__main__.NativeBroadcastTests.test_already_open) ... ok
+test_button_missing (__main__.NativeBroadcastTests.test_button_missing) ... ok
+test_confirmed_dialog (__main__.NativeBroadcastTests.test_confirmed_dialog) ... ok
+test_failed_request (__main__.NativeBroadcastTests.test_failed_request) ... ok
+test_invalid_action_rejected (__main__.NativeBroadcastTests.test_invalid_action_rejected) ... ok
+test_native_form_apply (__main__.NativeBroadcastTests.test_native_form_apply) ... ok
+test_native_form_readback (__main__.NativeBroadcastTests.test_native_form_readback) ... ok
+test_never_confirms_unverified_success (__main__.NativeBroadcastTests.test_never_confirms_unverified_success) ... ok
+test_timeout_releases_guard (__main__.NativeBroadcastTests.test_timeout_releases_guard) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 9 tests in 0.007s
+System.Management.Automation.RemoteException
+OK
+BRIDGE_SELECTOR_SELF_TEST_OK
+/host 403 b'{}'
+/ 403 b'{}'
+/ 200 b'<!doctype html><html lang="en" class="oncue-native"><head><meta c'
+/api/pair 400 b'{"error": "Scan the Internet QR on your PC."}'
+/api/pair 400 b'{"error": "Code did not match. Use the latest code on your PC."}'
+/api/pair 200 b'{"ok": true}'
+/api/pair 400 b'{"error": "Code did not match. Use the latest code on your PC."}'
+/api/state 200 b'{"online": false, "errorMessage": "Connect OBS on the PC first.",'
+/api/state 401 b'{"error": "Pair this device on your PC."}'
+PASS: native Windows launcher started with a deliberately occupied preferred port; selected a free port, authenticated and shut down its own engine.
+PASS: platform splash animation rendered to PNG.
+PASS: extraction, native app, OBS mock, Internet pairing and shortcut creation.
